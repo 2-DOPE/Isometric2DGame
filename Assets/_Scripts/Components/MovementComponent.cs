@@ -45,8 +45,13 @@ public class MovementComponent : MonoBehaviour, IMoveable
     {
         moveDirection = Vector2.zero;
     }
+    /// <summary>
+    /// Check linear velocity to detrmine movement state.
+    /// </summary>
+    /// <returns>True if velocity diffrent then zero</returns>
+    public bool IsMoving() => rigidbody2D.linearVelocity != Vector2.zero;
 
-   protected virtual void FixedUpdate()
+    protected virtual void FixedUpdate()
 {
     rigidbody2D.linearVelocity = moveDirection * speed;
 

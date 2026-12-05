@@ -7,8 +7,9 @@ public class AnimationComponent : CharacterComponent
 
     [InspectorName("Character Animator"), Tooltip ("the Animator that handles this character's animations.")]
     [SerializeField] private Animator Animator;
+
     private Vector2 AnimDir;
-    
+
 
     public void SetFacingDirection(Vector2 direction)
     {
@@ -28,19 +29,19 @@ public class AnimationComponent : CharacterComponent
     {
         Animator.SetBool("isMoving", isMoving);
     }
-    public void SetIsAttacking(bool isAttacking)
+    public void SetIsAttacking()
     {
-        Animator.SetBool("isAttacking", isAttacking);
+        Animator.SetTrigger("isAttacking");
     }
 
-    public void ResetAttack()
-    {
-        Animator.SetBool("isAttacking", false);
-    }
-
-    public void TriggerCharacterHit(Collider2D collider2D)
+    public void TriggerCharacterHit()
     {
         Animator.SetTrigger("Hit");
+    }
+
+    public void TriggerCharacterDeath()
+    {
+        Animator.SetTrigger("Dead");
     }
 
     public void SetComboIndex(int comboIndex) 
@@ -49,4 +50,10 @@ public class AnimationComponent : CharacterComponent
 
     }
 
+    public AnimatorStateInfo GetAnimationState()
+    {
+        return Animator.GetCurrentAnimatorStateInfo(0);
+    }
+
+    
 }

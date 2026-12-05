@@ -1,3 +1,4 @@
+using Unity.VisualScripting;
 using UnityEngine;
 using UnityEngine.InputSystem;
 
@@ -13,7 +14,8 @@ public class PlayerController : CharacterControllerBase
     
     [Header("Input Actions")]
     [SerializeField, InspectorName("Move")] private InputActionReference moveAction;
-    [SerializeField, InspectorName("Camera Look")] private InputActionReference lookAction;
+    [SerializeField, InspectorName("Camera Look")] private InputActionReference aimAction;
+    [SerializeField, InspectorName("Attack")] private InputActionReference AttackAction;
     
     [Space(22f)]
     [Header("References")]
@@ -30,13 +32,17 @@ public class PlayerController : CharacterControllerBase
     {
         moveAction.action.performed += OnMove;
         moveAction.action.canceled += OnMoveCanceled;
-        aimAction.action.performed += OnAim;
+        aimAction.action.performed += HandleCameraPan;
+        AttackAction.action.performed += OnAttack;
     }
 
-    private new void OnDisable()
+    private void OnDisable()
     {
-        base.OnDisable();
-    }
+        moveAction.action.performed -= OnMove;
+        moveAction.action.canceled -= OnMoveCanceled;
+        aimAction.action.performed -= HandleCameraPan;
+        AttackAction.action.canceled -= OnAttack;
+
         base.OnDisable();
     }
 
@@ -46,24 +52,18 @@ public class PlayerController : CharacterControllerBase
             return;
 
         // Read movement input continuously.
-        Vector2 input = moveAction.action.ReadValue<Vector2>();
+        // Vector2 input = moveAction.action.ReadValue<Vector2>();
 
-        if (input.sqrMagnitude > 0.001f)
-        {
-            PossessedCharacter.Move(input);
-        }
-        else
-        {
-            PossessedCharacter.StopMoving();
-        }
+       // if (input.sqrMagnitude > 0.001f)
+       // {
+       //    PossessedCharacter.Move(input);
+       // }
+       // else
+       // {
+       //    PossessedCharacter.StopMoving();
+       // }
 
-        //float ATKInput = AttackAction.action.ReadValue<float>();
 
-        if (AttackAction.action.WasPerformedThisFrame())
-        {
-            PossessedCharacter.Attack();
-
-        }
     }
 
     #region Possession
@@ -109,6 +109,7 @@ public class PlayerController : CharacterControllerBase
     #endregion
 
     #region CameraPanComponent
+
     private void HandleCameraPan(InputAction.CallbackContext context)
     {
         if (context.control.device is Pointer)
@@ -120,7 +121,6 @@ public class PlayerController : CharacterControllerBase
         {
             cameraPan.CameraLookAt(context.ReadValue<Vector2>());
         }
-
     }
 
     private void ResetCameraDelayed()
@@ -130,4 +130,14 @@ public class PlayerController : CharacterControllerBase
 
     #endregion
 
+
+    #region Attack
+
+    public void OnAttack(InputAction.CallbackContext context)
+    {
+        PossessedCharacter.StopMoving();
+        PossessedCharacter.Attack();
+
+    }
+    #endregion
 }

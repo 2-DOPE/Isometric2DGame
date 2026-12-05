@@ -12,3 +12,4 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 5d0d27c612c8a634d99b1a3e7e3d60f0, type: 3}
   m_Name: Enemy1_AttackState
   m_EditorClassIdentifier: Assembly-CSharp::Attack
+  attackRange: 0.5

@@ -36,7 +36,7 @@ public class PatrolState : State
 
         if (ai.currentWaypointIndex >= ai.waypoints.Length)
         {
-            ai.Movement.StopMovement();
+            ai.Character.StopMoving();
             return StateStatus.Completed;
         }
 
@@ -44,7 +44,7 @@ public class PatrolState : State
 
         if (targetWaypoint == null)
         {
-            ai.Movement.StopMovement();
+            ai.Character.StopMoving();
             return StateStatus.Failed;
         }
 
@@ -54,7 +54,7 @@ public class PatrolState : State
 
         if (toTarget.magnitude <= stoppingDistance)
         {
-            ai.Movement.StopMovement();
+            ai.Character.StopMoving();
 
             if (!isWaiting)
             {
@@ -73,9 +73,10 @@ public class PatrolState : State
                     return StateStatus.Completed;
             }
         }
+
         else
         {
-            ai.Movement.SetMoveDirection(toTarget.normalized);
+            ai.Character.Move(Vector2.Normalize(toTarget));
         }
 
         return StateStatus.Running;
@@ -84,7 +85,7 @@ public class PatrolState : State
     {
         AIStateMachine ai = (AIStateMachine)machine;
         isWaiting = false;
-        ai.Movement?.StopMovement();
+        ai.Character?.StopMoving();
         ai.currentWaypointIndex = 0;
     }
 }

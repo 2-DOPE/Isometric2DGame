@@ -8,7 +8,7 @@ public class CharacterStatsComponent : MonoBehaviour
 
     private void Awake()
     {
-        currentHealth = maxHealth;
+        CurrentHealth = maxHealth;
     }
     
     #region Health
@@ -16,7 +16,6 @@ public class CharacterStatsComponent : MonoBehaviour
     public void TakeDamage(float damage)
     {
         CurrentHealth -= damage;
-
         CurrentHealth = Mathf.Max(0, CurrentHealth);
 
         if (CurrentHealth <= 0)
@@ -27,7 +26,12 @@ public class CharacterStatsComponent : MonoBehaviour
     private void Die()
     {
         Debug.Log($"{name} died.");
-        Destroy(gameObject);
+        AnimationComponent OwnerAnimComp = this.gameObject.GetComponent<AnimationComponent>();
+        AIStateMachine OwnerAIMachine = this.gameObject.GetComponent<AIStateMachine>();
+
+        if (OwnerAnimComp != null)  { OwnerAnimComp.TriggerCharacterDeath(); }
+
+        if (OwnerAIMachine != null) { OwnerAIMachine.Shutdown(); }
     }
     #endregion
 }

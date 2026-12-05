@@ -24,7 +24,7 @@ public class Attack : State
     public override void Enter(StateMachine machine)
     {
         AIStateMachine ai = (AIStateMachine)machine;
-        ai.Movement?.StopMovement();
+        ai.Character?.StopMoving();
     }
 
     public override StateStatus Tick(StateMachine machine)
@@ -49,6 +49,6 @@ public class Attack : State
     public override void Exit(StateMachine machine)
     {
         AIStateMachine ai = (AIStateMachine)machine;
-        ai.Movement?.StopMovement();
+        ai.Character?.StopMoving();
     }
 }

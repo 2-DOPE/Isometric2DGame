@@ -26,17 +26,21 @@ public class CombatComponent : MonoBehaviour
         if (TracePoint == null)
             return;
 
-        Collider2D[] HitTarget = Physics2D.OverlapCircleAll(TracePoint.position, attackRange);
+        Collider2D[] HitTargets = Physics2D.OverlapCircleAll(TracePoint.position, attackRange);
 
-        foreach (Collider2D hitTarget in HitTarget)
+        foreach (Collider2D hitTarget in HitTargets)
         {
             CharacterStatsComponent DamagedChar = hitTarget.GetComponent<CharacterStatsComponent>();
+            AnimationComponent DmgCharAnim = hitTarget.GetComponent<AnimationComponent>();
 
-            if (DamagedChar != null)
+            if (DamagedChar != null && DamagedChar != this.gameObject.GetComponent<CharacterStatsComponent>())
             {
                 DamagedChar.TakeDamage(attackDamage);
+                DmgCharAnim.TriggerCharacterHit();
 
                 Debug.Log($"Attacked {hitTarget.name} for {attackDamage} damage.");
+
+                break;
             }
         }
     }
@@ -52,4 +56,14 @@ public class CombatComponent : MonoBehaviour
         return currentComboIndex;
     }
 
+    public int ResetComboIndex()
+    {
+        currentComboIndex = 0;
+        return currentComboIndex; 
+    }
+
+    public int GetComboIndex()
+    {
+        return currentComboIndex;
+    }
 }

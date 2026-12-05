@@ -5,7 +5,7 @@ public class AIStateMachine : StateMachine
 {
     public AIController Controller { get; private set; }
     public Character Character { get; private set; }
-    public IMoveable Movement { get; private set; }
+    public MovementComponent Movement { get; private set; }
     public PerceptionComponent Perception { get; private set; }
 
     [Header("Patrol Waypoints")]
@@ -27,7 +27,7 @@ public class AIStateMachine : StateMachine
     {
         Controller = controller;
         Character = character;
-        Movement = character.GetComponent<IMoveable>();
+        Movement = character.GetComponent<MovementComponent>();
         Perception = character.GetComponent<PerceptionComponent>();
 
         if (Movement == null)

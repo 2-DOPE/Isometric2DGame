@@ -45,8 +45,8 @@ public class Chase : State
             (Vector2)(ai.perceptionTarget.transform.position -
                       ai.Character.transform.position);
 
-        ai.Movement.MoveSpeed.Equals(chaseMaxSpeed/ Vector2.Distance(ai.Character.transform.position,ai.perceptionTarget.transform.position)); 
-        ai.Movement.SetMoveDirection(direction.normalized);
+        ai.Character.Movement.MoveSpeed.Equals(chaseMaxSpeed/ Vector2.Distance(ai.Character.transform.position,ai.perceptionTarget.transform.position));
+        ai.Character.Move(direction.normalized);
 
         return StateStatus.Running;
     }
@@ -55,9 +55,9 @@ public class Chase : State
     {
         AIStateMachine ai = (AIStateMachine)machine;
         //Stop Movement
-        ai.Movement?.StopMovement();
+        ai.Character?.StopMoving();
         //Reset Movement Speed To Default
-        ai.Movement.MoveSpeed.Equals(default);
+        ai.Character.Movement.MoveSpeed.Equals(default);
 
     }
 }
