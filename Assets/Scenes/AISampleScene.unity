@@ -673,8 +673,8 @@ Camera:
     serializedVersion: 2
     x: 0
     y: 0
-    width: 1
-    height: 1
+    width: 0.9985815
+    height: 0.9991589
   near clip plane: 0.3
   far clip plane: 1000
   field of view: 34
@@ -21259,10 +21259,10 @@ MonoBehaviour:
   transitions:
   - fromState: {fileID: 11400000, guid: 8a8de7ebb6693514bb73af2420d46b97, type: 2}
     onCompletedState: {fileID: 11400000, guid: 4041a612436b793409addc43a6a6de23, type: 2}
-    onFailedState: {fileID: 0}
+    onFailedState: {fileID: 11400000, guid: 8a8de7ebb6693514bb73af2420d46b97, type: 2}
   - fromState: {fileID: 11400000, guid: 4041a612436b793409addc43a6a6de23, type: 2}
     onCompletedState: {fileID: 11400000, guid: 02f4e68beae5ad741b8edeff94dee61b, type: 2}
-    onFailedState: {fileID: 0}
+    onFailedState: {fileID: 11400000, guid: 8a8de7ebb6693514bb73af2420d46b97, type: 2}
   interrupts:
   - targetState: {fileID: 11400000, guid: 4041a612436b793409addc43a6a6de23, type: 2}
     priority: 0
